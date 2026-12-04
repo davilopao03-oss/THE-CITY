@@ -24,7 +24,7 @@ public class TesteComabateRoland extends JPanel {
     private ParticipanteCombate danton; //  Estado atual do jogador na luta (HP, postura, nivel de emoção, etc)
     private ParticipanteCombate roland; // mesma coisa do anterior so que para o Roland
     private Map<ParticipanteCombate, Baralho> baralhosInimigos = new HashMap<>(); // Guarda o baralho de cada inimigo da luta, coloquei pre-feito para demonstração
-    //mas no futuro o jogador podera escolher o baralho
+    //mas no futuro o jogador podera escolher o baralho do Danton.
 
     // Guardam qual Dado de Velocidade do Danton está selecionado (amarelo) e qual dado do Roland é o alvo (laranja)
     //isso ajuda a compreender o que está acontecendo na luta em si, eu planejo colocar uma seta apotando nos dados no futuro em vez disso.
@@ -352,6 +352,7 @@ public class TesteComabateRoland extends JPanel {
             // 0.8f = recebe 80% do dano (resistente a Corte)
             // 1.2f = recebe 120% do dano (vulnerável a Perfuração)
             // 1.0f = dano normal (Contusão)
+            // as do Roland estão no banco de dados
             dBanco.getResistencias().setHp(TipoDano.CORTE, 0.8f);
             dBanco.getResistencias().setStagger(TipoDano.CORTE, 0.8f);
             dBanco.getResistencias().setHp(TipoDano.PERFURACAO, 1.2f);

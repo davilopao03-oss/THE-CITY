@@ -317,7 +317,6 @@ public class MotorCombate {
         restaurarAlvos(slotsDanton);
         if (slotsDanton == null || slotsDanton.getParticipante() != Danton || slotsDanton.getPaginaEquipada() == null)
             return;
-        restaurarAlvos(slotsDanton);
 
         Danton.setLuzAtual(Danton.getLuzAtual() + slotsDanton.getPaginaEquipada().getCustoLuz());
         slotsDanton.setPaginaEquipada(null);
@@ -472,7 +471,7 @@ public class MotorCombate {
                 if (!(d1.getTipoDano() == TipoDano.ESQUIVA && isOfensivo(d2.getTipoDano()))) {
                     idx1++;
                 }
-                //bom anotar, o ! no inicio do if é para checar se o dado é de ESQUIVA, dai não avança o indice.
+                //bom anotar, o índice só avança se NÃO for uma esquiva que venceu um ataque.
 
             } else if (r2 > r1) {
                 calcularVitoriaDado(p2, p1, pag2, d2, r2, d1, r1);
@@ -509,9 +508,9 @@ public class MotorCombate {
             perdedor.receberDano(danoHp, danoPostura, dVenc.getTipoDano());
 
         } else if (dVenc.getTipoDano() == TipoDano.BLOQUEIO) {  
-            // Bloqueio vencedor devolve impacto na Postura do atacante (mínimo de 1 de dano).
-            // Passamos TipoDano.CONTUSAO porque receberDano exige um dos 3 tipos físicos da tabela
-            // de Resistencias (BLOQUEIO não tem multiplicador próprio) e o impacto equivale a contusão.
+            // Bloqueio vencedor devolve impacto na Postura do atacante pela diferença (mínimo 1).
+            // Passamos TipoDano.CONTUSAO por decisão de design, para que o impacto de um bloqueio
+            // use a resistência de Contusão do alvo (embora receberDano aceite qualquer TipoDano).
             danoPostura = Math.max(1, rVenc - rPerd);
             perdedor.receberDano(0, danoPostura, TipoDano.CONTUSAO);
 
@@ -528,8 +527,8 @@ public class MotorCombate {
     // Percorre todos os dados de uma página quando não houve Clash; apenas dados ofensivos atacam, porque não faria
     // sentido você bloquear o ár ou tentar esquivar de nada.
     private void calcularAtaqueUnilateral(DadosVelocidade slotAtacante, ParticipanteCombate defensor) {
-        ParticipanteCombate atacante = slotAtacante.getParticipante(); //pega a pagina escolhida
-        PaginasCombate pag = slotAtacante.getPaginaEquipada(); // pega o slote escolhido
+        ParticipanteCombate atacante = slotAtacante.getParticipante(); // pega o slote escolhido
+        PaginasCombate pag = slotAtacante.getPaginaEquipada(); //pega a pagina escolhida
 
         for (DadoPagina d : pag.getDados()) {
             if (!defensor.isVivo())
