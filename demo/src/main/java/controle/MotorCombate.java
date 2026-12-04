@@ -526,7 +526,7 @@ public class MotorCombate {
     }
 
     // Percorre todos os dados de uma página quando não houve Clash; apenas dados ofensivos atacam, porque não faria
-    // sentido voçe bloquear o ár ou tentar esquivar de nada.
+    // sentido você bloquear o ár ou tentar esquivar de nada.
     private void calcularAtaqueUnilateral(DadosVelocidade slotAtacante, ParticipanteCombate defensor) {
         ParticipanteCombate atacante = slotAtacante.getParticipante(); //pega a pagina escolhida
         PaginasCombate pag = slotAtacante.getPaginaEquipada(); // pega o slote escolhido
