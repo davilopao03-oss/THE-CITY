@@ -18,6 +18,14 @@ import modelo.Dialogo;
 import modelo.Objeto;
 import modelo.Npc;
 
+
+//Comentarios feitos por Davi Casagrande
+
+/**
+ * Essa classe monta a cena do apartamento do Danton.
+ * Aqui ficam o cenário, os objetos que podem ser examinados, os diálogos,
+ * a música e a ligação com a próxima parte do jogo.
+ */
 public class ApartamentoDanton extends JPanel {
 
     // true mostra as caixas coloridas para eu saber o que eu errei.
@@ -31,12 +39,17 @@ public class ApartamentoDanton extends JPanel {
     private Map<Integer, List<String>> audiosObjetos = new HashMap<>();
     private final ControleSave ControleSave = new ControleSave();
 
+    // Esse construtor prepara o apartamento inteiro.
+    // voltando indica se o personagem está entrando aqui pela primeira vez
+    // ou se está retornando .
     public ApartamentoDanton(boolean voltando) {
+        //
         setLayout(null);
         setBackground(Color.BLACK); // para que não sobre nenhuma parte transparente
         CaixaDialogo caixaDialogo = new CaixaDialogo(this);
 
         // background do apartamento, a cabeça de tudo praticamente
+        // getResource procura o arquivo dentro da pasta de recursos.
         ImageIcon ApartamentoEmSi = new ImageIcon(getClass().getResource("/Imagens/apartamentoCompleto.png"));
         Image ApartImage = ApartamentoEmSi.getImage().getScaledInstance(1280, 360, Image.SCALE_FAST);
         JLabel lblApartamento = new JLabel(new ImageIcon(ApartImage));
@@ -146,7 +159,8 @@ public class ApartamentoDanton extends JPanel {
                 irParaProximaCena();
             }
         });
-
+        // Passo os objetos e suas hitboxes para o controlador, para ele conseguir
+        // verificar colisões e descobrir com qual objeto o jogador pode interagir.
         danton.setObjetos(objetos, hitboxes);
 
         registrarDialogo(1,
@@ -166,6 +180,8 @@ public class ApartamentoDanton extends JPanel {
                 List.of("Um cabideiro vazio perto da porta."),
                 List.of("/Dublagems/CarmenFrase5.wav\".wav"));
 
+        // Aqui define o que acontece quando o jogador aperta o botão de interação.
+        // A função procura o objeto mais próximo e abre o diálogo dele.
         danton.setAoInteragir(() -> {
             Objeto objeto = danton.getObjetoInterativoProximo();
             if (objeto == null)
@@ -175,7 +191,8 @@ public class ApartamentoDanton extends JPanel {
             List<modelo.Dialogo> falas = dialogosObjetos.get(objeto.getIdObjeto());
             if (falas == null)
                 return;
-
+            // Trava o personagem enquanto o diálogo acontece, assim ele não anda
+            // enquanto as falas estão sendo exibidas
             danton.setTravado(true);
             caixaDialogo.iniciar(falas, audios, new Color(235, 220, 190), () -> {
                 danton.setTravado(false);
@@ -217,6 +234,9 @@ public class ApartamentoDanton extends JPanel {
         lblApartamento.add(lblFogao);
         add(lblApartamento);
 
+        // O timer chama o atualizar() a cada 16 ms, mais ou menos 60 vezes por segundo.
+        // Isso mantém a movimentação sendo atualizada mesmo quando o jogador não
+        // interage
         gameLoop = new Timer(16, e -> danton.atualizar());
         gameLoop.start();
         if (voltando) {
@@ -268,6 +288,9 @@ public class ApartamentoDanton extends JPanel {
         fundo.add(caixa);
     }
 
+    // Transforma cada texto em um objeto Dialogo e guarda os textos e áudios
+    // pelo ID do objeto. O indice é o mesmo nas duas listas então a fala coicide
+    // com o áudio correspondente.
     private void registrarDialogo(int idObjeto, List<String> textos, List<String> audios) {
         List<modelo.Dialogo> lista = new ArrayList<>();
         for (int i = 0; i < textos.size(); i++) {
@@ -293,6 +316,7 @@ public class ApartamentoDanton extends JPanel {
         }
     }
 
+    // Carrega a música e deixa ela tocando em loop.
     private void tocarMusica(String caminho) {
         try {
             AudioInputStream audio = AudioSystem
@@ -306,6 +330,7 @@ public class ApartamentoDanton extends JPanel {
         }
     }
 
+    // Troca o conteúdo da janela pela próxima cena.
     private void irParaProximaCena() {
         if (trocandoCena)
             return;

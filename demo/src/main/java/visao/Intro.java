@@ -10,7 +10,10 @@ import java.awt.event.MouseEvent;
 import java.util.List;
 import modelo.Dialogo;
 import modelo.Npc;
+//Comentarios feitos por Davi Casagrande
 
+// Essa classe cuida da intro do jogo, onde a Carmen apresenta o começo da história.
+// essa classe também controla as falas, os textos aparecendo aos poucos e os audios.
 public class Intro extends JPanel {
 
     private int falaAtual = 0; // Guarda o indice da frase que vai ser usado no vetor de string
@@ -21,7 +24,7 @@ public class Intro extends JPanel {
     private boolean terminou = false; // ve se o dialogo terminou
 
     private Npc carmen = new Npc(1, "???", null); // cria o NPC da carmen
-
+//falas da intro
     private List<Dialogo> falasCarmen = List.of(
             new Dialogo(1, "Diga-me, o que torna uma pessoa importante?", carmen),
             new Dialogo(2,"Será a força que ela possui? Um motivo para proteger alguém? Os sacrifícios feitos ao longo do caminho?",carmen),
@@ -88,9 +91,10 @@ public class Intro extends JPanel {
         add(lblPlaca);
         add(lblCaixa);
 
+// Começa a primeira dublagem junto com a primeira fala escrita.
         tocarDublagem(1);
 
-        // 3. Timer que escreve 1 letra a cada 30 milissegundos
+        //  Timer que escreve 1 letra a cada 30 milissegundos
         timerTexto = new Timer(30, e -> {
             String fraseCompleta = falasCarmen.get(falaAtual).getTexto();
             if (letraAtual < fraseCompleta.length()) {
@@ -102,9 +106,12 @@ public class Intro extends JPanel {
         });
         timerTexto.start(); // começa o timer para escrever
 
+        // Esse listener detecta quando o jogador clica no painel.
+        // O clique serve tanto para terminar de revelar a frase quanto para avançar.
         addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
+                // Se a introdução já acabou, ignora qualquer outro clique.
                 if (terminou)
                     return;
 
@@ -157,6 +164,7 @@ public class Intro extends JPanel {
             vozCarmen.open(audio);
             vozCarmen.start();
         } catch (Exception e) {
+            // Mostra uma mensagem caso o arquivo não exista ou não possa ser tocado.
             System.out.println("Erro ao tocar dublagem " + numeroFrase + ": " + e.getMessage());
         }
     }
@@ -167,7 +175,7 @@ public class Intro extends JPanel {
             vozCarmen.close();
         }
     }
-
+// Inicia a música de fundo em loop, informando se der erro.
     private void tocarMusica(String caminho) {
         try {
             AudioInputStream audio = AudioSystem
